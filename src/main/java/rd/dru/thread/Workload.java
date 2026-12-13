@@ -4,6 +4,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
+import rd.dru.SuperHarvest;
+
 public interface Workload {
 
 	public Player player();
@@ -14,7 +16,7 @@ public interface Workload {
 	public boolean compute();
 
 	public default boolean owns(Block block) {
-		return Bukkit.isOwnedByCurrentRegion(block);
+		return !SuperHarvest.thread.isFolia || Bukkit.isOwnedByCurrentRegion(block);
 	}
 }
 

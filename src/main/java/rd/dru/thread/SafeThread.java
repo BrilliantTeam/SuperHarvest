@@ -27,7 +27,7 @@ public class SafeThread implements Runnable{
 	public Set<Block> cach = ConcurrentHashMap.newKeySet();
 	long limit = 3l;
 	
-	private final boolean isFolia = isFolia();
+	public final boolean isFolia = isFolia();
 	private boolean isFolia() {
 	    try {
 	        Class.forName("io.papermc.paper.threadedregions.RegionizedServer");

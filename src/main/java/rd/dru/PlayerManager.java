@@ -1,11 +1,14 @@
 package rd.dru;
 
+import java.util.Locale;
+
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
 
 import rd.dru.config.Config;
 import rd.dru.config.Lang;
+import rd.dru.nms.VersionChecker;
 
 /**
  * 
@@ -114,10 +117,22 @@ public class PlayerManager {
 		if(p.hasMetadata("language"))
 			return p.getMetadata("language").stream().filter(m->m.getOwningPlugin().equals(SuperHarvest.getInstance())).findFirst().get().asString();
 		else if(SuperHarvest.getSuperConfig().autoLang)
-			return p.getLocale();
+			return locale(p);
 		else
 			return Config.language;
 		}
+
+	private static final boolean legacyLocale = VersionChecker.getCurrentVersion().getId() < 13;
+
+	private static String locale(Player p) {
+		if(!legacyLocale)
+			return p.getLocale();
+		try {
+			return String.valueOf(Player.Spigot.class.getMethod("getLocale").invoke(p.spigot())).toLowerCase(Locale.ROOT);
+		} catch (ReflectiveOperationException e) {
+			return Config.language;
+		}
+	}
 	
 	
 
